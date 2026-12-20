@@ -15,8 +15,6 @@
 
 ## Tech Stack
 
-What I used myself in the projects above. Urbexer was a team project: only my part, the mobile app, counts here; its Web API was written by teammates.
-
 ### Languages
 
 | Language | Projects |
