@@ -6,7 +6,7 @@
 
 ## Mobile Applications
 
-| Name |  Description | Technologies | Platforms | Year |
+| Project | Description | Tech stack | Platform | Year |
 | ------ | ------ | ------ | ------ | ------ |
-| [**Urbexer**](https://github.com/KarolJaneczko/Urbexer) | Mobile application for urban-exploring enthusiasts, that consists of integrated map, user profile, charts and places to explore. | Xamarin, ASP.NET Core Web API, EntityFramework, NLog | Android | 2022 |
-| [**Art-Critique**](https://github.com/KarolJaneczko/Art-Critique) | Mobile application for rating and reviewing artworks made by other users. Created as part of a bachelor's thesis. | .NET MAUI (.NET 7.0), ASP.NET Core Web API, MySQL, Entity Framework | Android | 2023 |
+| [**Urbexer**](https://github.com/KarolJaneczko/Urbexer) | Map of urban-exploration spots with reviews, rankings and user profiles. 7-person university team project (front-end & back-end). | Xamarin.Forms, ASP.NET Core 6, EF Core, JWT | Android | 2022 |
+| [**Art-Critique**](https://github.com/KarolJaneczko/Art-Critique) | Community app for sharing, rating and reviewing artworks. Bachelor's thesis. | .NET MAUI 7, ASP.NET Core 6, EF Core, MySQL | Android | 2023 |
