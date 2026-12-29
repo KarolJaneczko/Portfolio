@@ -18,7 +18,7 @@
 
 | Project | Description | Tech stack | Platform | Year |
 | ------ | ------ | ------ | ------ | ------ |
-| [**MuSync**](https://github.com/KarolJaneczko/MuSync) | Backup of a Tidal music account in a local database: playlists with a history of changes, followed artists and saved releases. Flags artists with releases not saved yet. Personal project. | WPF (.NET 10), EF Core 10, SQLite, Tidal API | Windows | 2026 |
+| [**MuSync**](https://github.com/KarolJaneczko/MuSync) | Backup of a Tidal music account in a local database: playlists with a history of changes, followed artists and saved releases. Rebuilds one playlist with the songs of all the others and lists the releases of followed artists that are not saved yet. Personal project. | WPF (.NET 10), EF Core 10, SQLite, Tidal API | Windows | 2026 |
 
 ## Tech Stack
 
@@ -60,6 +60,7 @@
 | MySQL (MySql.EntityFrameworkCore) | Art-Critique |
 | SQLite (Microsoft.EntityFrameworkCore.Sqlite) | MuSync |
 | Git, GitHub | Urbexer, Art-Critique, MuSync |
+| JetBrains Rider | MuSync |
 
 ## Patterns and Practices
 
@@ -68,15 +69,15 @@
 | MVVM | One ViewModel per page, `INotifyPropertyChanged` base class, commands and data binding | Urbexer, Art-Critique |
 | Shell navigation | Routes registered in `AppShell`, page parameters passed with `QueryProperty` | Urbexer, Art-Critique |
 | Dependency injection | Services and pages registered in `MauiProgram`; API services in the ASP.NET Core container; a WPF app composed by the Generic Host | Art-Critique, MuSync |
-| Pluggable functionalities | Each feature implements `IFunctionality` and is registered in the container; the window builds its menu and views from the registrations | MuSync |
+| Pluggable functionalities | Each feature implements `IFunctionality` and is registered in the container; the window builds its menu, views and run options from the registrations | MuSync |
 | Layered back end | Controllers → service interfaces → EF Core `DbContext` | Art-Critique |
 | Layered solution | App → Tidal integration → core (entities, database) → shared contracts, one project each | MuSync |
-| Reader and writer services | A sync service only orchestrates: a reader fetches from the API, a writer saves to the database or back to Tidal | MuSync |
+| Reader and writer services | A sync service only orchestrates: a reader fetches from the API, a writer saves to the database or back to Tidal. One run does the selected syncs in order, and an error ends only the sync it occurs in | MuSync |
 | Database-first EF Core | `DbContext` and entities scaffolded from the MySQL schema | Art-Critique |
 | Code-first EF Core | Schema created from the model on first use (`EnsureCreated`), UTC and enum-to-text converters | MuSync |
 | General and platform tables | General tables hold what any platform knows, `Tidal_` tables what only Tidal does, so a new integration adds tables, not columns | MuSync |
 | Unit of work | Short-lived `DbContext` and one `SaveChanges` per write; releases are removed from Tidal only after it commits | MuSync |
-| Change history | Playlists diffed against the stored state on each sync (songs as a multiset, order by longest common subsequence), changes saved as history rows | MuSync |
+| Change history | Playlists diffed against the stored state on each sync (songs as a multiset, order by longest common subsequence), changes saved as history rows and listed in the log | MuSync |
 | REST client service | One service wraps the HTTP calls and the JSON mapping of API models | Urbexer, Art-Critique, MuSync |
 | HTTP handler pipeline | `DelegatingHandler`s add the access token, renew it after a 401 and retry 429 and 5xx responses with backoff | MuSync |
 | JSON:API paging | `links.next` followed page by page as an `IAsyncEnumerable`, related resources resolved from `included` | MuSync |
@@ -88,8 +89,8 @@
 | Local session state | Login, token and browsing history kept in app preferences | Urbexer, Art-Critique |
 | Async/await | Async EF Core queries and HTTP calls end to end; in MuSync a run can be cancelled from the UI | Art-Critique, MuSync |
 | Responsive UI | Log lines flushed to the UI in batches, EF Core warmed up in the background after start | MuSync |
-| Logging to the database | Custom `ILoggerProvider` feeds the log box and saves the warnings and errors of each run, and crashes, to SQLite | MuSync |
+| Logging to the database | Custom `ILoggerProvider` feeds the log box and saves the warnings and errors of each run, and crashes, to SQLite; log scopes name the sync a line comes from | MuSync |
 | WPF theme | Colours, typography and animated control templates in merged resource dictionaries; per-monitor DPI awareness | MuSync |
-| Automated tests | Each test gets a temporary SQLite file of its own; expected tables derived from the EF Core model | MuSync |
-| Shared build settings | Central package versions, nullable warnings as errors, code style checked in the build | MuSync |
+| Automated tests | Each test gets a temporary SQLite file of its own; expected tables derived from the EF Core model; the syncs run against a fake `HttpMessageHandler` | MuSync |
+| Shared build settings | Central package versions, nullable warnings as errors, code style checked in the build and kept by a shared Rider cleanup profile | MuSync |
 | Docs in the repository | [Developer guide](https://github.com/KarolJaneczko/MuSync/blob/main/docs/development.md), [API notes](https://github.com/KarolJaneczko/MuSync/blob/main/docs/tidal-api.md) and [performance notes](https://github.com/KarolJaneczko/MuSync/blob/main/docs/performance-notes.md) with the reasons behind the decisions | MuSync |
